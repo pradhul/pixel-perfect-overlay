@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Perfect Overlay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pixel Perfect Overlay</h1>
+        <p class="subtitle">
+          Upload a reference image, toggle the overlay, then drag and resize it on the page.
+        </p>
+      </header>
+
+      <section class="field">
+        <label>Reference image</label>
+        <div class="image-actions">
+          <label class="upload-btn" for="image-input">Choose image</label>
+          <button id="clear-btn" type="button" disabled>Clear image</button>
+        </div>
+        <input
+          id="image-input"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          hidden
+        />
+        <div class="preview drop-zone" id="preview">
+          <span class="preview-empty">Drop an image here or choose a file</span>
+        </div>
+      </section>
+
+      <section class="field">
+        <label for="opacity">
+          Opacity
+          <span id="opacity-value">50%</span>
+        </label>
+        <input id="opacity" type="range" min="0" max="100" value="50" step="1" />
+      </section>
+
+      <div class="actions">
+        <button id="toggle-btn" class="primary" type="button" disabled>Show overlay</button>
+      </div>
+
+      <p class="hint">
+        On the page: use the blue <strong>Drag to move</strong> label and edge handles (right, bottom, corner) on the overlay.
+      </p>
+
+      <p class="status" id="status" aria-live="polite"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
