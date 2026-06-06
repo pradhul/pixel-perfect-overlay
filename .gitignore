@@ -1,4 +1,6 @@
 .DS_Store
 Thumbs.db
 *.zip
+*.crx
+*.pem
 pixel-perfect-overlay.pem

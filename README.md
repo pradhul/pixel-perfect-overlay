@@ -59,6 +59,31 @@ pixel-perfect-overlay/
 └── icons/
 ```
 
+## Chrome Web Store package
+
+Upload a ZIP of the unpacked extension (not the `.crx` file). Build it from the extension root:
+
+```bash
+./package-store.sh
+```
+
+This creates `../pixel-perfect-overlay-chrome-store.zip` with only runtime files:
+
+- `manifest.json` (at ZIP root)
+- `popup/`, `content/`, `icons/`
+
+Excluded automatically: `*.pem`, `*.crx`, `.git/`, `docs/`, `README.md`
+
+**Never upload your `.pem` private key** to the Chrome Web Store or commit it to git.
+
+### Store checklist
+
+1. [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
+2. Upload `pixel-perfect-overlay-chrome-store.zip`
+3. Add listing assets (128×128 icon, screenshots, description)
+4. Declare permissions: `activeTab`, `scripting`, `storage`
+5. Privacy: no remote data collection; images stay in session storage locally
+
 ## License
 
 MIT
