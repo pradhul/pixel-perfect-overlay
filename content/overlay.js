@@ -11,6 +11,8 @@
   let wrapper = null;
   let frame = null;
   let img = null;
+  let moveLabel = null;
+  let moveHintDismissed = false;
   let naturalWidth = 0;
   let naturalHeight = 0;
   let activePointerId = null;
@@ -55,6 +57,8 @@
       state.scaleY = 1;
       state.offsetX = 0;
       state.offsetY = 0;
+      moveHintDismissed = false;
+      if (moveLabel) moveLabel.classList.remove("ppo-hidden");
       sendResponse({ ok: true });
       return true;
     }
@@ -201,7 +205,7 @@
     img.alt = "";
     img.draggable = false;
 
-    const moveLabel = document.createElement("div");
+    moveLabel = document.createElement("div");
     moveLabel.className = "ppo-handle ppo-handle-move";
     moveLabel.textContent = "Drag to move";
 
@@ -292,57 +296,68 @@
       .ppo-handle {
         position: absolute;
         z-index: 10;
-        background: #1a73e8;
-        border: 2px solid #fff;
-        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        background: rgba(26, 115, 232, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         pointer-events: auto;
         touch-action: none;
         -webkit-touch-callout: none;
       }
       .ppo-handle-e {
         top: 50%;
-        right: 6px;
-        width: 14px;
-        height: 48px;
-        margin-top: -24px;
+        right: 2px;
+        width: 6px;
+        height: 22px;
+        margin-top: -11px;
         cursor: ew-resize;
-        border-radius: 4px;
+        border-radius: 2px;
       }
       .ppo-handle-s {
         left: 50%;
-        bottom: 6px;
-        width: 48px;
-        height: 14px;
-        margin-left: -24px;
+        bottom: 2px;
+        width: 22px;
+        height: 6px;
+        margin-left: -11px;
         cursor: ns-resize;
-        border-radius: 4px;
+        border-radius: 2px;
       }
       .ppo-handle-se {
-        right: 4px;
-        bottom: 4px;
-        width: 18px;
-        height: 18px;
+        right: 1px;
+        bottom: 1px;
+        width: 10px;
+        height: 10px;
         cursor: nwse-resize;
-        border-radius: 4px;
+        border-radius: 2px;
       }
       .ppo-handle-move {
-        top: 6px;
-        left: 6px;
-        height: 22px;
-        padding: 0 10px;
-        font: 600 11px/18px "Segoe UI", system-ui, sans-serif;
+        top: 4px;
+        left: 4px;
+        height: 18px;
+        padding: 0 6px;
+        font: 600 10px/16px "Segoe UI", system-ui, sans-serif;
         color: #fff;
-        background: rgba(26, 115, 232, 0.95);
-        border-radius: 4px;
+        background: rgba(26, 115, 232, 0.92);
+        border-radius: 3px;
         white-space: nowrap;
         cursor: move;
       }
+      .ppo-handle-move.ppo-hidden {
+        display: none;
+      }
     `;
+  }
+
+  function dismissMoveHint() {
+    if (moveHintDismissed || !moveLabel) return;
+    moveHintDismissed = true;
+    moveLabel.classList.add("ppo-hidden");
   }
 
   function startDrag(event, mode) {
     if (!state.visible) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    dismissMoveHint();
 
     event.preventDefault();
     event.stopPropagation();
@@ -461,6 +476,8 @@
       state.scaleY = 1;
       state.offsetX = 0;
       state.offsetY = 0;
+      moveHintDismissed = false;
+      if (moveLabel) moveLabel.classList.remove("ppo-hidden");
     } else {
       state.scaleX = clampScale(settings.scaleX ?? state.scaleX ?? 1);
       state.scaleY = clampScale(settings.scaleY ?? state.scaleY ?? 1);
@@ -485,6 +502,8 @@
     };
 
     if (img.src !== nextImage) {
+      moveHintDismissed = false;
+      if (moveLabel) moveLabel.classList.remove("ppo-hidden");
       img.onload = applyAndRender;
       img.onerror = () => {
         state.visible = false;
